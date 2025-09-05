@@ -10,7 +10,7 @@ namespace Auto
     {
         public enum MenuAutos
         {
-            Agregar=1, Mostrar, ContarAutos, LitrosGasolinaAuto, AutosCostoTotal, AutosNuevos
+            Agregar=1, Mostrar, ContarAutos, LitrosGasolinaAuto, AutosCostoTotal, AutosNuevos, Exportar
         }
         static void Main(string[] args)
         {
@@ -38,6 +38,9 @@ namespace Auto
                     case MenuAutos.AutosNuevos:
                         acciones.Autosnuevos();
                         break;
+                    case MenuAutos.Exportar:
+                        acciones.Exportar();
+                        break;
                     default:
                         break;
 
@@ -54,7 +57,7 @@ namespace Auto
             Console.WriteLine("4. ContarLitros auto");
             Console.WriteLine("5. Costo Total");
             Console.WriteLine("6. Autos nuevos");
-            Console.WriteLine("7. salir");
+            Console.WriteLine("7. exportar");
             Console.WriteLine("Selecciona una opcion:");
             MenuAutos opc = (MenuAutos)Convert.ToInt32(Console.ReadLine());
             return opc;

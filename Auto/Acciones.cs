@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ClosedXML.Excel;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -86,6 +87,53 @@ namespace Auto
                 }
             }
             Console.WriteLine($"Autos con año mayor a 2000: {contador}");
+        }
+        public void Exportar()
+        {
+            if (arregloAuto == null|| arregloAuto.Length == 0)
+            {
+                Console.WriteLine("No hay automoviles´para exportar.");
+            }
+
+            string ruta = Environment.GetFolderPath(Environment.SpecialFolder.Desktop) + @"\autos.xlsx";
+
+            using (var wb = new XLWorkbook())
+            {
+                var ws = wb.AddWorksheet("Automoviles");
+
+                // Encabezados
+                ws.Cell(1, 1).Value = "Nombre";
+                ws.Cell(1, 2).Value = "Marca";
+                ws.Cell(1, 3).Value = "Modelo";
+                ws.Cell(1, 4).Value = "Litros";
+                ws.Cell(1, 5).Value = "Costo";
+                ws.Cell(1, 6).Value = "Año";
+
+                // Datos
+                for (int i = 0; i < arregloAuto.Length; i++)
+                {
+                    var a = arregloAuto[i];
+                    ws.Cell(i + 2, 1).Value = a.Nombre;
+                    ws.Cell(i + 2, 2).Value = a.Marca;
+                    ws.Cell(i + 2, 3).Value = a.Modelo;
+                    ws.Cell(i + 2, 4).Value = a.Litros;
+                    ws.Cell(i + 2, 5).Value = a.Costo;
+                    ws.Cell(i + 2, 6).Value = a.anio;
+                }
+
+                // Estilos
+                ws.Row(1).Style.Font.Bold = true;
+                ws.Row(1).Style.Fill.BackgroundColor = XLColor.LightGray;
+                ws.Column(4).Style.NumberFormat.Format = "#,##0.00";   // Litros
+                ws.Column(5).Style.NumberFormat.Format = "$ #,##0.00"; // Costo
+                ws.Column(6).Style.NumberFormat.Format = "0";          // Año
+                ws.Columns().AdjustToContents();
+                ws.RangeUsed().SetAutoFilter();
+
+                wb.SaveAs(ruta);
+            }
+
+            Console.WriteLine($"Archivo exportado correctamente en: {ruta}");
         }
     }
 }
